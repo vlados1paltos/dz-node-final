@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Чат на Node.js, Socket.IO и Redis с общими, групповыми и личными сообщениями."
+    />
+    <title>Node Chat</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="app-shell">
+      <section class="login-card" id="loginScreen">
+        <div class="brand-mark">NC</div>
+        <p class="eyebrow">Node.js · Socket.IO · Redis</p>
+        <h1>Node Chat</h1>
+        <p class="muted">
+          Общие, групповые и личные сообщения в реальном времени.
+        </p>
+
+        <form id="loginForm" class="login-form">
+          <label for="username">Ваше имя</label>
+          <div class="input-row">
+            <input
+              id="username"
+              name="username"
+              type="text"
+              minlength="2"
+              maxlength="24"
+              placeholder="Например, Владислав"
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Войти</button>
+          </div>
+          <p class="form-error" id="loginError" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="chat-layout hidden" id="chatScreen">
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <div class="brand-mark small">NC</div>
+            <div>
+              <strong>Node Chat</strong>
+              <span id="currentUser"></span>
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <span class="section-label">Чаты</span>
+
+            <button
+              class="nav-item active"
+              id="generalRoomButton"
+              type="button"
+            >
+              <span>#</span>
+              Общий чат
+            </button>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="section-title-row">
+              <span class="section-label">Группы</span>
+            </div>
+
+            <form id="roomForm" class="compact-form">
+              <input
+                id="roomName"
+                type="text"
+                placeholder="Название группы"
+                maxlength="30"
+                required
+              />
+              <button type="submit" aria-label="Создать или открыть группу">
+                +
+              </button>
+            </form>
+
+            <div id="roomList" class="room-list"></div>
+          </div>
+
+          <div class="sidebar-section users-section">
+            <span class="section-label">В сети</span>
+            <div id="userList" class="user-list"></div>
+          </div>
+        </aside>
+
+        <section class="chat-panel">
+          <header class="chat-header">
+            <div>
+              <span class="section-label" id="chatMode">Групповой чат</span>
+              <h2 id="chatTitle"># Общий чат</h2>
+            </div>
+            <span class="status-pill">В сети</span>
+          </header>
+
+          <div class="messages" id="messages" aria-live="polite"></div>
+
+          <form id="messageForm" class="message-form">
+            <input
+              id="messageInput"
+              type="text"
+              maxlength="1000"
+              placeholder="Введите сообщение…"
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Отправить</button>
+          </form>
+
+          <p class="form-error message-error" id="messageError"></p>
+        </section>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
